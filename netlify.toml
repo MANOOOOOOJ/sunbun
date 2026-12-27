@@ -1,0 +1,12 @@
+# Netlify deployment configuration for the Sunbun Next.js frontend (@sunbun/web).
+# Leave Base directory empty in Netlify UI so npm workspaces install @sunbun/shared cleanly from root.
+# NOTE: Deploy apps/api separately (e.g. Render / Railway + Neon Postgres + Upstash Redis) and set:
+#   API_INTERNAL_URL = https://your-api-domain
+#   NEXT_PUBLIC_API_BASE_URL = /api/v1
+
+[build]
+  command = "npm run build --workspace=@sunbun/shared && npm run build --workspace=@sunbun/web"
+  publish = "apps/web/.next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

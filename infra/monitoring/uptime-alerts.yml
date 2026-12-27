@@ -1,0 +1,49 @@
+# Uptime, SLA, and Security Monitoring Policy (Prometheus / BetterStack / Grafana / Sentry)
+service: sunbun-ecommerce
+owner: nisha
+
+health_checks:
+  - name: api_health_endpoint
+    url: https://sunbun.example/api/v1/health
+    method: GET
+    interval_seconds: 30
+    timeout_seconds: 5
+    expected_status: 200
+    expected_json_path: '$.data.checks.database'
+    expected_value: 'up'
+    alert_after_consecutive_failures: 2
+
+  - name: storefront_homepage
+    url: https://sunbun.example/
+    method: GET
+    interval_seconds: 60
+    timeout_seconds: 8
+    expected_status: 200
+    alert_after_consecutive_failures: 2
+
+  - name: tls_certificate_expiry
+    host: sunbun.example
+    port: 443
+    warn_days_remaining: 21
+    critical_days_remaining: 7
+
+alerts:
+  - name: api_5xx_spike
+    condition: http_5xx_rate > 1% over 5m
+    severity: critical
+    notify: [sentry_pager, ops_email]
+
+  - name: p95_latency_degradation
+    condition: http_request_duration_p95 > 1200ms over 10m
+    severity: warning
+    notify: [ops_email]
+
+  - name: auth_lockout_surge
+    condition: failed_logins_per_min > 50 over 5m
+    severity: high
+    notify: [security_email]
+
+  - name: daily_backup_freshness
+    condition: time_since_last_pg_backup_hours > 26
+    severity: critical
+    notify: [ops_email]

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Sunbun Solar Lotus Bunny Crest">
+  <defs>
+    <linearGradient id="sbPink" x1="20" y1="16" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD1DC" />
+      <stop offset="55%" stop-color="#FFB6C8" />
+      <stop offset="100%" stop-color="#FF9EBB" />
+    </linearGradient>
+    <linearGradient id="sbBlue" x1="18" y1="22" x2="104" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD" />
+      <stop offset="55%" stop-color="#93D5FF" />
+      <stop offset="100%" stop-color="#60B5F5" />
+    </linearGradient>
+  </defs>
+  <g>
+    <!-- Outer Solar Lotus Petals -->
+    <path d="M60 10C65.5 18 68 25.5 60 32C52 25.5 54.5 18 60 10Z" fill="url(#sbPink)" />
+    <path d="M36 16C44 20 49 27 45 36C37 31 33 24 36 16Z" fill="url(#sbBlue)" opacity="0.88" />
+    <path d="M84 16C76 20 71 27 75 36C83 31 87 24 84 16Z" fill="url(#sbBlue)" opacity="0.88" />
+    <path d="M16 42C26 40 34 45 36 55C26 55 18 50 16 42Z" fill="url(#sbPink)" opacity="0.92" />
+    <path d="M104 42C94 40 86 45 84 55C94 55 102 50 104 42Z" fill="url(#sbPink)" opacity="0.92" />
+    <path d="M13 65C24 61 34 65 38 76C26 78 16 73 13 65Z" fill="url(#sbPink)" />
+    <path d="M107 65C96 61 86 65 82 76C94 78 104 73 107 65Z" fill="url(#sbPink)" />
+    <path d="M22 88C32 82 42 84 48 96C36 100 26 95 22 88Z" fill="url(#sbBlue)" />
+    <path d="M98 88C88 82 78 84 72 96C84 100 94 95 98 88Z" fill="url(#sbBlue)" />
+    <path d="M60 110C52 101 52 91 60 85C68 91 68 101 60 110Z" fill="url(#sbPink)" />
+
+    <!-- Symmetrical Interlocking Bunny Crest Ribbon -->
+    <path
+      d="M52 55C44 43 40 29 44 21C49 23 55 36 57 50C59 50 61 50 63 50C65 36 71 23 76 21C80 29 76 43 68 55C77 62 79 75 71 84C65 90 55 90 49 84C41 75 43 62 52 55Z"
+      fill="#FFF9FB"
+      stroke="url(#sbBlue)"
+      stroke-width="4.5"
+      stroke-linejoin="round"
+    />
+    <!-- Inner Pink Ear Glow & Dew Core -->
+    <path d="M47 28C45 34 47 41 51 48C53 41 51 33 47 28Z" fill="url(#sbPink)" />
+    <path d="M73 28C75 34 73 41 69 48C67 41 69 33 73 28Z" fill="url(#sbPink)" />
+    <circle cx="60" cy="69" r="7.5" fill="url(#sbPink)" />
+    <circle cx="60" cy="69" r="3" fill="#FFF9FB" />
+  </g>
+</svg>

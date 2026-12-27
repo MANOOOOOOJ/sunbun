@@ -1,0 +1,31 @@
+# Secrets & local runtime files (NEVER upload local .env or local DB to Vercel)
+.env
+.env.*
+!.env.example
+.git
+.netlify
+.vercel
+
+# Dependencies & local build artifacts (built cleanly in Vercel cloud)
+node_modules
+**/node_modules
+.next
+**/.next
+dist
+**/dist
+out
+coverage
+playwright-report
+test-results
+*.tsbuildinfo
+
+# Local SQLite database, exports, uploads, launchers & release zips
+apps/api/data
+apps/api/exports
+apps/api/uploads
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.zip
+*.bat

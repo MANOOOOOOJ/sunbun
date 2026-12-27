@@ -1,0 +1,55 @@
+# Dependencies
+.netlify/
+.vercel/
+node_modules/
+.pnp
+.pnp.*
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Environment & secrets (never commit real secrets)
+.env
+.env.*
+!.env.example
+!infra/env/.env.staging.example
+!infra/env/.env.production.example
+*.pem
+*.key
+*.crt
+
+# Logs & runtime artifacts
+logs/
+*.log
+npm-debug.log*
+pids/
+*.pid
+
+# Testing & coverage
+coverage/
+playwright-report/
+test-results/
+.nyc_output/
+
+# Local uploads, dev SQLite store, auto-generated Excel reports & backups
+uploads/
+apps/api/uploads/
+apps/api/data/
+apps/api/exports/
+*.db
+*.db-wal
+*.db-shm
+tmp/
+backups/
+*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/**
+ * Sunbun Design System Tokens — Light Pink & Light Blue Blended Theme
+ * Soft, airy, luminous pastel pink blending into serene baby blue sky.
+ */
+@theme {
+  --color-light-pink: #ffd1dc;
+  --color-blush-pink: #ffb6c8;
+  --color-rose-glow: #ff9ebb;
+  --color-light-blue: #bae6fd;
+  --color-sky-blue: #93d5ff;
+  --color-powder-blue: #e0f2fe;
+  --color-petal-white: #fff9fb;
+  --color-deep-navy: #1e293b;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --bg-canvas: #fff9fb;
+  --bg-surface: rgba(255, 255, 255, 0.74);
+  --bg-surface-strong: rgba(255, 249, 251, 0.92);
+  --text-primary: #1e293b;
+  --text-muted: #475569;
+  --border-pastel: rgba(147, 213, 255, 0.45);
+  --shadow-pastel: 0 20px 50px -15px rgba(255, 158, 187, 0.32);
+  --orb-pink: rgba(255, 182, 200, 0.55);
+  --orb-blue: rgba(147, 213, 255, 0.52);
+}
+
+[data-theme='dark'] {
+  --bg-canvas: #141929;
+  --bg-surface: rgba(30, 41, 59, 0.78);
+  --bg-surface-strong: rgba(24, 32, 49, 0.94);
+  --text-primary: #f8fafc;
+  --text-muted: #cbd5e1;
+  --border-pastel: rgba(255, 209, 220, 0.25);
+  --shadow-pastel: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+  --orb-pink: rgba(255, 158, 187, 0.22);
+  --orb-blue: rgba(147, 213, 255, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+/* Soft Light Pink & Light Blue radial gradient canvas */
+.sunbun-sky-gradient {
+  background:
+    radial-gradient(circle at 16% 10%, var(--orb-pink) 0%, transparent 46%),
+    radial-gradient(circle at 84% 16%, var(--orb-blue) 0%, transparent 46%),
+    radial-gradient(circle at 50% 88%, var(--orb-blue) 0%, transparent 55%),
+    var(--bg-canvas);
+}
+
+/* Translucent frosted glassmorphism card */
+.sunbun-glass {
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-pastel);
+  box-shadow: var(--shadow-pastel);
+}
+
+.sunbun-glass-strong {
+  background: var(--bg-surface-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-pastel);
+  box-shadow: var(--shadow-pastel);
+}
+
+/* Light Pink to Light Blue CTA button gradient with high-contrast dark navy text */
+.sunbun-cta-gradient {
+  background: linear-gradient(135deg, #ffd1dc 0%, #ffb6c8 45%, #93d5ff 100%);
+  color: #1e293b;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    filter 200ms ease;
+}
+
+.sunbun-cta-gradient:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -6px rgba(147, 213, 255, 0.65);
+  filter: brightness(1.02);
+}
+
+.sunbun-cta-gradient:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Soft circular halo behind sunscreen product imagery */
+.sunbun-product-halo {
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 209, 220, 0.85) 0%,
+    rgba(186, 230, 253, 0.72) 65%,
+    rgba(224, 242, 254, 0.45) 100%
+  );
+}
+
+[data-theme='dark'] .sunbun-product-halo {
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 182, 200, 0.32) 0%,
+    rgba(147, 213, 255, 0.28) 65%,
+    rgba(30, 41, 59, 0.5) 100%
+  );
+}
+
+/* Crisp dark-mode contrast safeguards across frosted cards and form inputs */
+[data-theme='dark'] .bg-white,
+[data-theme='dark'] .bg-white\/90,
+[data-theme='dark'] .bg-white\/85,
+[data-theme='dark'] .bg-white\/80,
+[data-theme='dark'] .bg-white\/75,
+[data-theme='dark'] .bg-white\/70,
+[data-theme='dark'] .bg-white\/60,
+[data-theme='dark'] .bg-white\/55 {
+  background-color: rgba(30, 41, 59, 0.88) !important;
+  color: #f8fafc !important;
+}
+
+[data-theme='dark'] input,
+[data-theme='dark'] select,
+[data-theme='dark'] textarea {
+  background-color: rgba(15, 23, 42, 0.86) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 209, 220, 0.35) !important;
+}
+
+[data-theme='dark'] input::placeholder,
+[data-theme='dark'] textarea::placeholder {
+  color: #94a3b8;
+}
+
+[data-theme='dark'] .sunbun-cta-gradient,
+[data-theme='dark'] [class*='from-[#FFD1DC]'] {
+  color: #1e293b !important;
+}
+
+[data-theme='dark'] footer .hover\:text-\[\#D15680\]:hover,
+[data-theme='dark'] footer .hover\:text-\[\#2B82C9\]:hover {
+  color: #ffd1dc;
+}
+
+@keyframes sunbun-shimmer-pulse {
+  0%,
+  100% {
+    box-shadow: 0 18px 46px -14px rgba(255, 158, 187, 0.35);
+  }
+  50% {
+    box-shadow: 0 22px 54px -10px rgba(147, 213, 255, 0.48);
+  }
+}
+
+.sunbun-glass:hover {
+  animation: sunbun-shimmer-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes sunbun-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.sunbun-float-slow {
+  animation: sunbun-float 6s ease-in-out infinite;
+}
+
+@keyframes sunbun-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.sunbun-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sunbun-marquee 34s linear infinite;
+}
+
+.sunbun-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sunbun-float-slow,
+  .sunbun-marquee-track {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

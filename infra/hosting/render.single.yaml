@@ -1,0 +1,64 @@
+# Single-Service Render Blueprint for Sunbun (Storefront + API + Admin in one container)
+# Pair with external free-tier PostgreSQL (Neon / Supabase) and Redis (Upstash) so no managed addons are required.
+# All secrets stay in Render's encrypted environment vault (`sync: false` or `generateValue: true`).
+
+services:
+  - type: web
+    name: sunbun-app
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '10000'
+      - key: ADMIN_PORT
+        value: '0'
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: ADMIN_REQUIRE_2FA
+        value: 'true'
+      - key: RUN_MIGRATIONS
+        value: 'true'
+      - key: AUTO_SEED_ON_EMPTY
+        value: 'true'
+      - key: START_UNIFIED
+        value: 'true'
+      - key: OWNER_ADMIN_EMAIL
+        value: manojkotwal37@gmail.com
+      - key: NEXT_PUBLIC_SITE_NAME
+        value: Sunbun
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: /api/v1
+      - key: NEXT_PUBLIC_ADMIN_ROUTE_PREFIX
+        value: /studio-nisha-ops
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: DATA_ENCRYPTION_KEY
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: CSRF_SECRET
+        generateValue: true
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: TURNSTILE_SECRET_KEY
+        sync: false
+      - key: NEXT_PUBLIC_TURNSTILE_SITE_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      - key: NEXT_PUBLIC_SENTRY_DSN
+        sync: false

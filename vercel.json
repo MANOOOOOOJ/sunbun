@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "apps/web",
+      "framework": "nextjs",
+      "buildCommand": "cd ../.. && npm run build --workspace=@sunbun/shared && npm run build --workspace=@sunbun/web"
+    },
+    "backend": {
+      "root": "apps/api",
+      "entrypoint": "vercel-entry.js",
+      "buildCommand": "cd ../.. && npm run build --workspace=@sunbun/shared && npm run prisma:generate --workspace=@sunbun/api && npm run build --workspace=@sunbun/api && node apps/api/scripts/bundle-vercel.mjs"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/v1/(.*)", "destination": { "service": "backend" } },
+    { "source": "/api/v1", "destination": { "service": "backend" } },
+    { "source": "/api/docs/(.*)", "destination": { "service": "backend" } },
+    { "source": "/api/docs", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

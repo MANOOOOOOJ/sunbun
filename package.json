@@ -1,0 +1,49 @@
+{
+  "name": "sunbun-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sunbun sunscreen product and e-commerce monorepo — Developed by Nisha",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "npm run build --workspace=@sunbun/shared && npm run build --workspace=@sunbun/api && npm run build --workspace=@sunbun/web && node apps/api/dist/unified-server.js",
+    "dev:watch": "npm run build --workspace=@sunbun/shared && npm run build --workspace=@sunbun/api && set \"UNIFIED_NEXT_DEV=true\" && node apps/api/dist/unified-server.js",
+    "dev:split": "npm run build --workspace=@sunbun/shared && concurrently -n api,web -c yellow,cyan \"npm run dev --workspace=@sunbun/api\" \"npm run dev --workspace=@sunbun/web\"",
+    "start": "node apps/api/dist/unified-server.js",
+    "dev:api": "npm run build --workspace=@sunbun/shared && npm run dev --workspace=@sunbun/api",
+    "dev:web": "npm run build --workspace=@sunbun/shared && npm run dev --workspace=@sunbun/web",
+    "build": "npm run build --workspace=@sunbun/shared && npm run build --workspace=@sunbun/api && npm run build --workspace=@sunbun/web",
+    "typecheck": "npm run build --workspace=@sunbun/shared && npm run typecheck --workspace=@sunbun/api && npm run typecheck --workspace=@sunbun/web",
+    "lint": "npm run lint --workspace=@sunbun/shared && npm run lint --workspace=@sunbun/api && npm run lint --workspace=@sunbun/web",
+    "test": "npm run build --workspace=@sunbun/shared && npm run test --workspace=@sunbun/shared && npm run test --workspace=@sunbun/api && npm run test --workspace=@sunbun/web",
+    "test:unit": "npm run build --workspace=@sunbun/shared && npm run test --workspace=@sunbun/shared && npm run test:unit --workspace=@sunbun/api && npm run test --workspace=@sunbun/web",
+    "test:integration": "npm run build --workspace=@sunbun/shared && npm run test:integration --workspace=@sunbun/api",
+    "test:e2e": "playwright test",
+    "test:load": "node scripts/load-test.mjs",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,css}\"",
+    "prisma:generate": "npm run prisma:generate --workspace=@sunbun/api",
+    "prisma:validate": "npm run prisma:validate --workspace=@sunbun/api",
+    "prisma:mysql:validate": "npm run prisma:mysql:validate --workspace=@sunbun/api",
+    "db:use:mysql": "node infra/scripts/switch-db.mjs mysql",
+    "db:use:postgres": "node infra/scripts/switch-db.mjs postgres",
+    "prisma:migrate": "npm run prisma:migrate --workspace=@sunbun/api",
+    "prisma:seed": "npm run prisma:seed --workspace=@sunbun/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
