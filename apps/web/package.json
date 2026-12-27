@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.22",
+    "@hookform/resolvers": "^7.0.27",
     "@sunbun/shared": "*",
     "@tanstack/react-query": "^5.108.9",
     "dompurify": "^3.5.2",
