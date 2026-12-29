@@ -1,7 +1,7 @@
 # Sunbun — Sunscreen Product & E-Commerce Platform
 
 Production-ready sunscreen e-commerce application built in TypeScript.  
-**Owner:** Nisha · **Theme:** Light Pink & Light Blue (`#FFD1DC` / `#FFB6C8` / `#BAE6FD` / `#93D5FF` / `#FFF9FB`, with optional dark mode) · **Footer Credit:** `Developed by Nisha`
+**Owner:** Manoj · **Theme:** Light Pink & Light Blue (`#FFD1DC` / `#FFB6C8` / `#BAE6FD` / `#93D5FF` / `#FFF9FB`, with optional dark mode) · **Footer Credit:** `Developed by Nisha`
 
 ---
 
